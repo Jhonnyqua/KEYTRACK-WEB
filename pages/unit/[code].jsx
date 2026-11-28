@@ -35,10 +35,13 @@ export default function UnitManagement() {
     }
   }, [code, units]);
 
-  if (!isAuthenticated) {
-    router.replace("/login");
-    return null;
-  }
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.replace("/login");
+    }
+  }, [isAuthenticated, router]);
+
+  if (!isAuthenticated) return null;
 
   if (!unit) {
     return (
