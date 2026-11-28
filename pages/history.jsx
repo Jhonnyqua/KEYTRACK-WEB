@@ -1,5 +1,5 @@
 // pages/history.jsx
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import Sidebar from "../components/Sidebar";
 import { AppContext } from "../context/AppContext";
@@ -10,10 +10,13 @@ export default function History() {
   const [searchCode, setSearchCode] = useState("");
   const [dateRange, setDateRange] = useState({ from: "", to: "" });
 
-  if (!isAuthenticated) {
-    router.replace("/login");
-    return null;
-  }
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.replace("/login");
+    }
+  }, [isAuthenticated, router]);
+
+  if (!isAuthenticated) return null;
 
   // Simple date filter – expects format YYYY-MM-DD
   const filtered = history.filter((h) => {

@@ -1,5 +1,5 @@
 // pages/login.jsx
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { useRouter } from "next/router";
 import { AppContext } from "../context/AppContext";
 
@@ -10,10 +10,13 @@ export default function Login() {
   const [password, setPassword] = useState("");
 
   // If already logged, go to dashboard
-  if (isAuthenticated) {
-    router.replace("/dashboard");
-    return null;
-  }
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.replace("/dashboard");
+    }
+  }, [isAuthenticated, router]);
+
+  if (isAuthenticated) return null;
 
   const handleSubmit = (e) => {
     e.preventDefault();

@@ -1,5 +1,5 @@
 // pages/dashboard.jsx
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import Sidebar from "../components/Sidebar";
 import MetricCard from "../components/MetricCard";
@@ -10,10 +10,13 @@ export default function Dashboard() {
   const router = useRouter();
   const [filter, setFilter] = useState("Todas las propiedades");
 
-  if (!isAuthenticated) {
-    router.replace("/login");
-    return null;
-  }
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.replace("/login");
+    }
+  }, [isAuthenticated, router]);
+
+  if (!isAuthenticated) return null;
 
   const filteredUnits = units.filter((u) => {
     if (filter === "Todas las propiedades") return true;
