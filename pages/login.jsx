@@ -73,6 +73,7 @@ export default function Login() {
           >
             Ingresar al Panel
           </button>
+        </form>
         <div className="mt-4 text-center">
           <button
             type="button"
