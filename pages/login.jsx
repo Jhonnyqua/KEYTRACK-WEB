@@ -73,7 +73,18 @@ export default function Login() {
           >
             Ingresar al Panel
           </button>
-        </form>
+        <div className="mt-4 text-center">
+          <button
+            type="button"
+            onClick={() => {
+              // @ts-ignore
+              if (window.openVideoDemo) window.openVideoDemo();
+            }}
+            className="text-primary hover:underline"
+          >
+            Ver Video Demostración
+          </button>
+        </div>
       </div>
     </div>
   );

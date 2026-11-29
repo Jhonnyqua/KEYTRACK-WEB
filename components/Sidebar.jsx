@@ -33,6 +33,17 @@ export default function Sidebar() {
           </Link>
         ))}
       </nav>
+        {/* Video Demo link */}
+        <button
+          onClick={() => {
+            // open the global video modal
+            // @ts-ignore
+            if (window.openVideoDemo) window.openVideoDemo();
+          }}
+          className="block w-full text-left px-3 py-2 rounded hover:bg-primary hover:text-white text-text"
+        >
+          Video Demostración
+        </button>
       {isAuthenticated && (
         <button
           onClick={() => {
